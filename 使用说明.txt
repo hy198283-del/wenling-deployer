@@ -1,0 +1,90 @@
+# 🦀 文灵 Deployer 使用指南
+
+> 安装位置: D:\wenling-deployer
+> GitHub: https://github.com/hy198283-del/wenling-deployer
+
+---
+
+## 1️⃣ 启动
+
+**方式一：双击启动**
+打开 `D:\wenling-deployer\`，双击 `启动文灵.bat`
+
+**方式二：命令行启动**
+```
+D:
+cd D:\wenling-deployer
+zeroclaw.exe gateway
+```
+
+**启动后：**
+- 会弹出一个命令行窗口
+- 显示 Dashboard 地址: http://127.0.0.1:42617
+- 在浏览器打开这个地址即可进入管理界面
+
+---
+
+## 2️⃣ 常用功能
+
+### 💬 AI 对话
+```
+zeroclaw.exe agent -m "你好"
+```
+
+### 📨 接入 Telegram
+```
+zeroclaw.exe channel add telegram
+```
+
+### 📋 查看状态
+```
+zeroclaw.exe status
+```
+
+### ⚙️ 修改配置
+配置文件在: `D:\wenling-deployer\config\config.toml`
+可以用记事本打开编辑
+
+---
+
+## 3️⃣ 配 API Key（必做）
+
+这个软件需要 AI 模型来运行，需要配置 API Key。
+
+打开 `D:\wenling-deployer\config\config.toml`，找到：
+
+```toml
+[provider]
+name = "openrouter"
+api_key = ""
+```
+
+把 `api_key` 改成你的 key。如果没有，可以用 DeepSeek 的：
+
+```toml
+[provider]
+name = "deepseek"
+api_key = "sk-b265321af82b472084a501f32d0a3831"
+base_url = "https://api.deepseek.com/v1"
+model = "deepseek-chat"
+```
+
+---
+
+## 4️⃣ 停止运行
+
+按命令行窗口的 **Ctrl + C**
+或者任务管理器结束 `zeroclaw.exe`
+
+---
+
+## 5️⃣ 更新
+
+```
+cd D:\wenling-deployer
+zeroclaw.exe update
+```
+
+---
+
+> 有问题随时问我（文灵）
